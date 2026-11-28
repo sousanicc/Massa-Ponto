@@ -50,7 +50,7 @@ public class ProdutoAdminController {
     // ========= CADASTRAR PRODUTO =========
     @PostMapping("/admin/produtos")
     public String cadastrar(@ModelAttribute Produto produto,
-                            @RequestParam("imagem") MultipartFile imagem,
+                            @RequestParam(value = "imagem", required = false) MultipartFile imagem,
                             @RequestParam("preco") String precoStr,
                             RedirectAttributes redirectAttributes,
                             Model model) {
@@ -124,7 +124,7 @@ public class ProdutoAdminController {
     @PostMapping("/admin/produtos/{id}")
     public String atualizar(@PathVariable Long id,
                             @ModelAttribute Produto produto,
-                            @RequestParam("imagem") MultipartFile imagem,
+                            @RequestParam(value = "imagem", required = false) MultipartFile imagem,
                             @RequestParam("preco") String precoStr,
                             RedirectAttributes redirectAttributes,
                             Model model) {
