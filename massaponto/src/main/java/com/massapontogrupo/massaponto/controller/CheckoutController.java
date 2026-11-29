@@ -1,5 +1,11 @@
-package com.massapontogrupo.massaponto;
+package com.massapontogrupo.massaponto.controller;
 
+import com.massapontogrupo.massaponto.model.FormaPagamento;
+import com.massapontogrupo.massaponto.model.Pedido;
+import com.massapontogrupo.massaponto.model.Sacola;
+import com.massapontogrupo.massaponto.model.pagamento.Pagamento;
+import com.massapontogrupo.massaponto.service.PedidoService;
+import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -23,6 +29,7 @@ public class CheckoutController {
         if (sacola.isVazia()) {
             return "redirect:/sacola";
         }
+        model.addAttribute("formaPagamento", FormaPagamento.PIX);
         model.addAttribute("sacola", sacola);
         return "checkout";
     }
@@ -36,9 +43,11 @@ public class CheckoutController {
                                  RedirectAttributes redirectAttributes) {
 
         // Validação simples sem DTO
+        String telefoneLimpo = (telefone == null) ? "" : telefone.trim();
         String erro = null;
         if (nomeCliente == null || nomeCliente.isBlank()) erro = "Nome é obrigatório";
-        else if (telefone == null || telefone.isBlank()) erro = "Telefone é obrigatório";
+        else if (telefoneLimpo.isEmpty()) erro = "Telefone é obrigatório";
+        else if (!telefoneLimpo.matches("\\d{11}")) erro = "Telefone deve conter exatamente 11 dígitos numéricos (DDD + número)";
         else if (endereco == null || endereco.isBlank()) erro = "Endereço é obrigatório";
 
         if (erro != null) {
@@ -54,7 +63,7 @@ public class CheckoutController {
 
         try {
             Pedido pedido = pedidoService.finalizar(
-                    nomeCliente.trim(), telefone.trim(), endereco.trim(),
+                    nomeCliente.trim(), telefoneLimpo, endereco.trim(),
                     formaPagamento, sacola
             );
 
@@ -71,6 +80,16 @@ public class CheckoutController {
         } catch (IllegalStateException | IllegalArgumentException e) {
             // Em caso de erro de negócio, retorna view com erro e dados
             model.addAttribute("erro", e.getMessage());
+            model.addAttribute("nomeCliente", nomeCliente);
+            model.addAttribute("telefone", telefone);
+            model.addAttribute("endereco", endereco);
+            model.addAttribute("formaPagamento", formaPagamento);
+            model.addAttribute("sacola", sacola);
+            return "checkout";
+
+        } catch (DataAccessException e) {
+            // Erro de banco (ex: produto excluído enquanto estava na sacola)
+            model.addAttribute("erro", "Não foi possível finalizar o pedido. Revise a sacola e tente novamente.");
             model.addAttribute("nomeCliente", nomeCliente);
             model.addAttribute("telefone", telefone);
             model.addAttribute("endereco", endereco);

@@ -204,6 +204,13 @@ img {
     gap: var(--espacamento-sm);
 }
 
+/* Container que agrupa nav + menu admin */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--espacamento-sm);
+}
+
 /* Estilo base de pílula para ambos os botões */
 .header-btn {
     display: inline-flex;
@@ -271,6 +278,11 @@ img {
     padding: 0 6px;
 }
 
+.header-sacola:hover .header-sacola-quantidade {
+    background-color: var(--queijo);
+    color: var(--texto-escuro);
+}
+
 /* Botão Pedidos */
 .header-pedidos {
     color: var(--texto-suave);
@@ -281,6 +293,90 @@ img {
     color: var(--tomate-claro);
     border-color: var(--tomate-claro);
     background-color: var(--fundo);
+}
+
+/* Menu do administrador (dropdown sem JS) */
+.header-admin {
+    position: relative;
+    margin-left: var(--espacamento-sm);
+}
+
+.header-admin-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background-color: var(--superficie-alta);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-pill);
+    color: var(--texto);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    list-style: none; /* remove marker do summary */
+}
+
+.header-admin-toggle::-webkit-details-marker {
+    display: none;
+}
+
+.header-admin-toggle:hover {
+    background-color: var(--tomate);
+    color: #fff;
+    border-color: var(--tomate);
+}
+
+.header-admin-toggle:focus-visible {
+    outline: 3px solid var(--queijo);
+    outline-offset: 2px;
+}
+
+.header-admin-menu {
+    position: absolute;
+    top: calc(100% + var(--espacamento-xs));
+    right: 0;
+    min-width: 200px;
+    max-width: 360px;
+    background-color: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-md);
+    box-shadow: var(--sombra-card-hover);
+    padding: var(--espacamento-xs);
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: all 0.2s ease;
+}
+
+.header-admin[open] .header-admin-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.header-admin-item {
+    display: block;
+    padding: var(--espacamento-sm) var(--espacamento-md);
+    color: var(--texto);
+    font-family: var(--fonte-corpo);
+    font-weight: 500;
+    font-size: 0.875rem;
+    border-radius: var(--raio-sm);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.header-admin-item:hover {
+    background-color: var(--superficie-alta);
+    color: var(--tomate-claro);
+    text-decoration: none;
+}
+
+.header-admin-item:focus-visible {
+    outline: 3px solid var(--queijo);
+    outline-offset: -2px;
 }
 
 /* Mobile: esconder texto "Sacola" em telas pequenas */
@@ -348,6 +444,11 @@ img {
     max-width: 1280px;
     margin: 0 auto;
     padding: var(--espacamento-lg) var(--espacamento-md);
+}
+
+.container-pagina {
+    max-width: 960px;
+    margin: 0 auto;
 }
 
 .secao {
@@ -429,45 +530,6 @@ img {
     color: var(--texto-suave);
     text-align: center;
     padding: var(--espacamento-sm);
-}
-
-/* Selos no canto da imagem */
-.produto-selos {
-    position: absolute;
-    top: var(--espacamento-sm);
-    left: var(--espacamento-sm);
-    right: var(--espacamento-sm);
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--espacamento-xs);
-    pointer-events: none;
-}
-
-.selo {
-    pointer-events: auto;
-    font-family: var(--fonte-corpo);
-    font-weight: 600;
-    font-size: 0.625rem;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    padding: 2px 6px;
-    border-radius: var(--raio-sm);
-    line-height: 1.2;
-}
-
-.selo.mais-pedida {
-    background-color: var(--queijo);
-    color: var(--texto-escuro);
-}
-
-.selo.vegetariana {
-    background-color: var(--manjericao);
-    color: #fff;
-}
-
-.selo.picante {
-    background-color: var(--tomate-suave);
-    color: var(--tomate-claro);
 }
 
 /* Info do produto */
@@ -570,13 +632,6 @@ img {
         height: auto;
         aspect-ratio: 4 / 3;
     }
-
-    .produto-selos {
-        top: var(--espacamento-sm);
-        left: var(--espacamento-sm);
-        right: var(--espacamento-sm);
-        bottom: auto;
-    }
 }
 
 /* Desktop: 3 colunas */
@@ -645,23 +700,6 @@ img {
     padding: var(--espacamento-md);
 }
 
-.produto-imagem-grande .produto-selos {
-    position: absolute;
-    top: var(--espacamento-md);
-    left: var(--espacamento-md);
-    right: var(--espacamento-md);
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--espacamento-xs);
-    pointer-events: none;
-}
-
-.produto-imagem-grande .selo {
-    pointer-events: auto;
-    font-size: 0.75rem;
-    padding: 4px 10px;
-}
-
 .produto-info-detalhe {
     display: flex;
     flex-direction: column;
@@ -674,38 +712,6 @@ img {
     font-size: clamp(1.75rem, 4vw, 2.25rem);
     color: var(--texto);
     line-height: 1.2;
-}
-
-.etiquetas {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--espacamento-xs);
-}
-
-.etiqueta {
-    font-family: var(--fonte-corpo);
-    font-weight: 600;
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    padding: 4px 10px;
-    border-radius: var(--raio-sm);
-    line-height: 1.2;
-}
-
-.etiqueta.mais-pedida {
-    background-color: var(--queijo);
-    color: var(--texto-escuro);
-}
-
-.etiqueta.vegetariana {
-    background-color: var(--manjericao);
-    color: #fff;
-}
-
-.etiqueta.picante {
-    background-color: var(--tomate-suave);
-    color: var(--tomate-claro);
 }
 
 .descricao-detalhe {
@@ -799,11 +805,6 @@ img {
 }
 
 /* ===== SACOLA ===== */
-.secao-sacola {
-    max-width: 720px;
-    margin: 0 auto;
-}
-
 .sacola-vazia {
     text-align: center;
     padding: var(--espacamento-xl) var(--espacamento-md);
@@ -895,8 +896,87 @@ img {
     color: var(--tomate-claro);
 }
 
+.sacola-item-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espacamento-xs);
+    flex-shrink: 0;
+}
+
 .sacola-item-acao {
     flex-shrink: 0;
+}
+
+.btn-editar {
+    width: auto;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 var(--espacamento-md);
+    white-space: nowrap;
+    font-size: 0.875rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--superficie-alta);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-pill);
+    color: var(--texto);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.btn-editar:hover {
+    background-color: var(--queijo);
+    color: var(--texto-escuro);
+    border-color: var(--queijo);
+}
+
+.btn-editar:focus-visible {
+    outline: 3px solid var(--queijo);
+    outline-offset: 2px;
+}
+
+.sacola-editar-card {
+    background-color: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-md);
+    padding: var(--espacamento-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacamento-md);
+}
+
+.sacola-editar-produto {
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    font-size: 1.375rem;
+    color: var(--texto);
+}
+
+.form-editar-sacola {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacamento-md);
+}
+
+.sacola-editar-acoes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacamento-sm);
+    margin-top: var(--espacamento-sm);
+}
+
+@media (min-width: 600px) {
+    .sacola-editar-acoes {
+        flex-direction: row;
+    }
+
+    .sacola-editar-acoes .btn-voltar,
+    .sacola-editar-acoes .btn-adicionar {
+        width: auto;
+    }
 }
 
 .btn-remover {
@@ -1060,11 +1140,6 @@ img {
 }
 
 /* ===== CHECKOUT ===== */
-.secao-checkout {
-    max-width: 900px;
-    margin: 0 auto;
-}
-
 .checkout-erro {
     background-color: var(--tomate-suave);
     color: var(--tomate-claro);
@@ -1072,6 +1147,12 @@ img {
     border-radius: var(--raio-md);
     margin-bottom: var(--espacamento-lg);
     font-size: 0.875rem;
+}
+
+.erro-mensagem {
+    color: var(--tomate-claro);
+    margin-bottom: var(--espacamento-lg);
+    font-size: 1rem;
 }
 
 .checkout-form {
@@ -1315,11 +1396,6 @@ img {
 }
 
 /* ===== PEDIDO (CONFIRMAÇÃO) ===== */
-.secao-pedido {
-    max-width: 600px;
-    margin: 0 auto;
-}
-
 .pedido-cabecalho {
     text-align: center;
     margin-bottom: var(--espacamento-lg);
@@ -1357,6 +1433,7 @@ img {
     padding: var(--espacamento-lg);
     margin-bottom: var(--espacamento-lg);
     white-space: pre-wrap;
+    overflow-wrap: anywhere;
     font-family: var(--fonte-corpo);
     font-size: 0.875rem;
     line-height: 1.6;
@@ -1459,11 +1536,6 @@ img {
 }
 
 /* ===== HISTÓRICO DE PEDIDOS ===== */
-.secao-pedidos {
-    max-width: 720px;
-    margin: 0 auto;
-}
-
 .pedidos-vazio {
     text-align: center;
     padding: var(--espacamento-xl) var(--espacamento-md);
@@ -1605,4 +1677,421 @@ img {
 .pedidos-acoes {
     text-align: center;
     margin-top: var(--espacamento-lg);
+}
+
+/* ===== ADMIN - PRODUTOS ===== */
+.admin-produtos-topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espacamento-md);
+    margin-bottom: var(--espacamento-lg);
+}
+
+.admin-produtos-container {
+    overflow-x: auto;
+}
+
+.admin-tabela {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-md);
+    overflow: visible;
+}
+
+.admin-tabela th,
+.admin-tabela td {
+    padding: var(--espacamento-md);
+    text-align: left;
+    border-bottom: 1px solid var(--borda);
+}
+
+.admin-tabela th {
+    background-color: var(--fundo);
+    color: var(--texto);
+    font-family: var(--fonte-corpo);
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.admin-tabela tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-tabela tbody tr:hover {
+    background-color: var(--superficie-alta);
+}
+
+.admin-col-imagem {
+    width: 72px;
+    white-space: nowrap;
+}
+
+.admin-produto-miniatura {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: var(--raio-sm);
+    border: 1px solid var(--borda);
+}
+
+.admin-sem-imagem {
+    display: inline-block;
+    width: 56px;
+    height: 56px;
+    line-height: 56px;
+    text-align: center;
+    color: var(--texto-suave);
+    background-color: var(--queijo-suave);
+    border-radius: var(--raio-sm);
+    font-size: 1.5rem;
+}
+
+.admin-col-nome {
+    font-weight: 500;
+    color: var(--texto);
+    max-width: 280px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-categoria-badge {
+    display: inline-block;
+    padding: var(--espacamento-xs) var(--espacamento-sm);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--texto);
+    background-color: var(--superficie-alta);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-pill);
+}
+
+.admin-col-preco {
+    font-family: var(--fonte-corpo);
+    font-weight: 700;
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--tomate-claro);
+    white-space: nowrap;
+}
+
+.admin-col-acoes {
+    white-space: nowrap;
+    width: auto;
+    text-align: right;
+    vertical-align: middle;
+    padding-top: var(--espacamento-sm);
+    padding-bottom: var(--espacamento-sm);
+    padding-right: var(--espacamento-md);
+}
+
+/* Garantir que o form não quebre o layout */
+.admin-col-acoes .admin-form-excluir {
+    display: inline-flex;
+    align-items: center;
+    margin-left: var(--espacamento-xs);
+    flex-shrink: 0;
+}
+
+/* Impedir que o link "Editar" herde width: 100% do .btn-voltar */
+.admin-col-acoes .btn-voltar {
+    width: auto !important;
+    display: inline-flex;
+    margin-right: 0;
+}
+
+/* Botões lado a lado, largura igual para ficarem balanceados */
+.admin-col-acoes .btn-acao-pequena {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 80px;
+    width: auto;
+    min-height: 44px;
+    padding: 0 var(--espacamento-sm);
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.admin-form-excluir {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+/* Fix table layout - impedir corte de conteúdo nas ações */
+.admin-tabela {
+    table-layout: auto;
+    width: 100%;
+}
+
+.admin-tabela th,
+.admin-tabela td {
+    overflow: visible;
+    text-overflow: ellipsis;
+}
+
+/* Exceção: coluna de ações NÃO corta conteúdo (botões precisam aparecer inteiros) */
+.admin-tabela .admin-col-acoes {
+    overflow: visible;
+}
+
+/* Garantir altura mínima da linha para caber botões de 44px */
+.admin-tabela tbody tr {
+    min-height: 64px;
+}
+
+.admin-vazio {
+    text-align: center;
+    padding: var(--espacamento-xl) var(--espacamento-md);
+    color: var(--texto-suave);
+    background-color: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-md);
+}
+
+.admin-sucesso {
+    background-color: var(--superficie-alta);
+    border: 1px solid var(--manjericao);
+    color: var(--manjericao);
+    padding: var(--espacamento-md);
+    border-radius: var(--raio-md);
+    margin-bottom: var(--espacamento-lg);
+    font-size: 0.875rem;
+}
+
+.admin-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacamento-md);
+    max-width: 600px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacamento-xs);
+}
+
+.campo label {
+    font-family: var(--fonte-corpo);
+    font-weight: 500;
+    font-size: 0.875rem;
+    color: var(--texto);
+}
+
+.obrigatorio {
+    color: var(--tomate-claro);
+}
+
+.campo input[type="text"],
+.campo input[type="number"],
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: var(--espacamento-sm) var(--espacamento-md);
+    background-color: var(--fundo);
+    border: 2px solid var(--borda);
+    border-radius: var(--raio-sm);
+    color: var(--texto);
+    font-family: var(--fonte-corpo);
+    font-size: 1rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    outline: none;
+    border-color: var(--tomate);
+    box-shadow: 0 0 0 3px rgba(200, 55, 45, 0.2);
+}
+
+.campo select {
+    cursor: pointer;
+}
+
+.campo input[type="file"] {
+    padding: var(--espacamento-xs);
+    background-color: transparent;
+    border: 2px dashed var(--borda);
+    border-radius: var(--raio-sm);
+    cursor: pointer;
+}
+
+.campo input[type="file"]:focus {
+    border-color: var(--tomate);
+    box-shadow: 0 0 0 3px rgba(200, 55, 45, 0.2);
+}
+
+.campo-ajuda {
+    font-size: 0.8125rem;
+    color: var(--texto-suave);
+}
+
+.admin-preview-imagem {
+    padding: var(--espacamento-md);
+    background-color: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-md);
+}
+
+.admin-preview-imagem p {
+    font-family: var(--fonte-corpo);
+    font-weight: 500;
+    font-size: 0.875rem;
+    color: var(--texto);
+    margin-bottom: var(--espacamento-sm);
+}
+
+.admin-preview-imagem img {
+    max-width: 200px;
+    max-height: 150px;
+    border-radius: var(--raio-sm);
+    border: 1px solid var(--borda);
+    background-color: var(--queijo-suave);
+}
+
+.admin-form-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacamento-sm);
+    margin-top: var(--espacamento-sm);
+}
+
+.admin-excluir-card {
+    background-color: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-md);
+    padding: var(--espacamento-lg);
+    max-width: 500px;
+}
+
+.admin-excluir-aviso {
+    font-size: 0.875rem;
+    color: var(--texto-suave);
+    margin-top: var(--espacamento-sm);
+    margin-bottom: var(--espacamento-lg);
+}
+
+.admin-excluir-produto {
+    display: flex;
+    align-items: center;
+    gap: var(--espacamento-md);
+    padding: var(--espacamento-md);
+    background-color: var(--fundo);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-md);
+    margin-bottom: var(--espacamento-lg);
+}
+
+.admin-excluir-miniatura {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: var(--raio-sm);
+    border: 1px solid var(--borda);
+    flex-shrink: 0;
+}
+
+.admin-excluir-nome {
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    font-size: 1.125rem;
+    color: var(--texto);
+    margin: 0 0 var(--espacamento-xs) 0;
+}
+
+.admin-excluir-detalhes {
+    font-size: 0.875rem;
+    color: var(--texto-suave);
+    margin: 0;
+}
+
+.admin-excluir-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacamento-sm);
+    justify-content: flex-end;
+}
+
+/* Responsivo: tabela vira cards empilhados */
+@media (max-width: 600px) {
+    .admin-tabela thead {
+        display: none;
+    }
+
+    .admin-tabela,
+    .admin-tabela tbody,
+    .admin-tabela tr,
+    .admin-tabela td {
+        display: block;
+        width: 100%;
+    }
+
+    .admin-tabela tr {
+        background-color: var(--superficie);
+        border: 1px solid var(--borda);
+        border-radius: var(--raio-md);
+        padding: var(--espacamento-md);
+        margin-bottom: var(--espacamento-md);
+    }
+
+    .admin-tabela td {
+        padding: var(--espacamento-xs) 0;
+        border: none;
+        display: flex;
+        align-items: center;
+        gap: var(--espacamento-sm);
+    }
+
+    .admin-tabela td::before {
+        content: attr(data-label);
+        font-family: var(--fonte-corpo);
+        font-weight: 600;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        color: var(--texto-suave);
+        min-width: 80px;
+        flex-shrink: 0;
+    }
+
+    .admin-col-imagem {
+        justify-content: flex-start;
+    }
+
+    .admin-col-acoes {
+        justify-content: flex-end;
+        padding-top: var(--espacamento-sm);
+        border-top: 1px solid var(--borda);
+        flex-wrap: wrap;
+        gap: var(--espacamento-xs);
+    }
+
+    .admin-tabela td[data-label="Imagem"]::before {
+        display: none;
+    }
+
+    .admin-tabela td[data-label="Imagem"] {
+        justify-content: flex-start;
+        padding-left: 0;
+    }
+}
+
+/* Adicionar data-label aos th/td via JS não é possível sem JS,
+   então usamos nth-child no CSS para labels responsivos */
+@media (max-width: 600px) {
+    .admin-tabela td:nth-child(1)::before { content: "Imagem"; }
+    .admin-tabela td:nth-child(2)::before { content: "Nome"; }
+    .admin-tabela td:nth-child(3)::before { content: "Categoria"; }
+    .admin-tabela td:nth-child(4)::before { content: "Preço"; }
+    .admin-tabela td:nth-child(5)::before { content: "Ações"; }
 }

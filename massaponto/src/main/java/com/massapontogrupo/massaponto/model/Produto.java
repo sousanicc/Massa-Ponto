@@ -1,47 +1,29 @@
-package com.massapontogrupo.massaponto;
+package com.massapontogrupo.massaponto.model;
 
-import org.springframework.data.annotation.Id;
-import org.springframework.data.relational.core.mapping.Column;
-import org.springframework.data.relational.core.mapping.Table;
+import java.util.Map;
 
-@Table("produto")
 public class Produto {
 
-    @Id
     private Long id;
-
-    @Column("categoria")
     private Categoria categoria;
-
-    @Column("nome")
     private String nome;
-
-    @Column("descricao")
     private String descricao;
-
-    @Column("imagem_url")
     private String imagemUrl;
-
-    @Column("preco_centavos")
     private Integer precoCentavos;
 
-    @Column("vegetariana")
-    private Boolean vegetariana;
-
-    @Column("picante")
-    private Boolean picante;
-
-    @Column("mais_pedida")
-    private Boolean maisPedida;
-
-    @Column("ativo")
-    private Boolean ativo;
-
     public Produto() {
-        this.vegetariana = false;
-        this.picante = false;
-        this.maisPedida = false;
-        this.ativo = true;
+    }
+
+    // Converte um registro do JdbcTemplate em um objeto Produto
+    public static Produto converterRegistros(Map<String, Object> registro) {
+        Produto produto = new Produto();
+        produto.setId(((Number) registro.get("id")).longValue());
+        produto.setCategoria(Categoria.valueOf((String) registro.get("categoria")));
+        produto.setNome((String) registro.get("nome"));
+        produto.setDescricao((String) registro.get("descricao"));
+        produto.setImagemUrl((String) registro.get("imagem_url"));
+        produto.setPrecoCentavos(((Number) registro.get("preco_centavos")).intValue());
+        return produto;
     }
 
     public Long getId() {
@@ -92,38 +74,6 @@ public class Produto {
         this.precoCentavos = precoCentavos;
     }
 
-    public Boolean getVegetariana() {
-        return vegetariana;
-    }
-
-    public void setVegetariana(Boolean vegetariana) {
-        this.vegetariana = vegetariana;
-    }
-
-    public Boolean getPicante() {
-        return picante;
-    }
-
-    public void setPicante(Boolean picante) {
-        this.picante = picante;
-    }
-
-    public Boolean getMaisPedida() {
-        return maisPedida;
-    }
-
-    public void setMaisPedida(Boolean maisPedida) {
-        this.maisPedida = maisPedida;
-    }
-
-    public Boolean getAtivo() {
-        return ativo;
-    }
-
-    public void setAtivo(Boolean ativo) {
-        this.ativo = ativo;
-    }
-
     public String getPrecoFormatado() {
         if (precoCentavos == null) {
             return "R$ 0,00";
@@ -131,5 +81,22 @@ public class Produto {
         long reais = precoCentavos / 100;
         long centavos = precoCentavos % 100;
         return String.format("R$ %d,%02d", reais, centavos);
+    }
+
+    /**
+     * Retorna o caminho correto para a imagem do produto.
+     * - Se imagemUrl for nula ou vazia: retorna null (template mostra "Sem imagem")
+     * - Se já for URL absoluta (http://, https://) ou caminho absoluto (/...): retorna como está
+     * - Caso contrário: assume que é apenas o nome do arquivo e prefixa com "/uploads/"
+     */
+    public String getImagemSrc() {
+        if (imagemUrl == null || imagemUrl.isBlank()) {
+            return null;
+        }
+        String url = imagemUrl.trim();
+        if (url.startsWith("http://") || url.startsWith("https://") || url.startsWith("/")) {
+            return url;
+        }
+        return "/uploads/" + url;
     }
 }

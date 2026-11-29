@@ -1,5 +1,7 @@
-package com.massapontogrupo.massaponto;
+package com.massapontogrupo.massaponto.controller;
 
+import com.massapontogrupo.massaponto.model.Pedido;
+import com.massapontogrupo.massaponto.service.PedidoService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,12 +19,12 @@ public class PedidoController {
     // Confirmação do pedido
     @GetMapping("/pedido/{id}")
     public String confirmacao(@PathVariable Long id, Model model) {
-        return pedidoService.buscarComItens(id)
-                .map(pedido -> {
-                    model.addAttribute("pedido", pedido);
-                    return "pedido";
-                })
-                .orElse("redirect:/");
+        Pedido pedido = pedidoService.buscarComItens(id);
+        if (pedido == null) {
+            return "redirect:/";
+        }
+        model.addAttribute("pedido", pedido);
+        return "pedido";
     }
 
     // Histórico de pedidos

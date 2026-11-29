@@ -1,4 +1,4 @@
-package com.massapontogrupo.massaponto;
+package com.massapontogrupo.massaponto.model;
 
 import org.springframework.context.annotation.Scope;
 import org.springframework.context.annotation.ScopedProxyMode;
@@ -11,6 +11,8 @@ import java.util.Objects;
 @Component
 @Scope(value = "session", proxyMode = ScopedProxyMode.TARGET_CLASS)
 public class Sacola {
+
+    private static final int QUANTIDADE_MAXIMA = 99;
 
     private final List<ItemPedido> itens = new ArrayList<>();
 
@@ -26,21 +28,17 @@ public class Sacola {
 
     // SOBRECARGA 3: método completo (chamado pelas duas anteriores)
     public void adicionar(Produto produto, String observacao, int quantidade) {
-        if (produto == null || !produto.getAtivo()) {
+        if (produto == null) {
             return;
         }
-        if (quantidade < 1) {
-            quantidade = 1;
-        }
-
-        // Normaliza observação para comparação (null e vazio são iguais)
-        String obsNormalizada = (observacao == null || observacao.isBlank()) ? null : observacao.trim();
+        int qtdNormalizada = normalizarQuantidade(quantidade);
+        String obsNormalizada = normalizarObservacao(observacao);
 
         // Procura item existente com mesmo produto e mesma observação
         for (ItemPedido item : itens) {
-            String obsItem = (item.getObservacao() == null || item.getObservacao().isBlank()) ? null : item.getObservacao().trim();
-            if (Objects.equals(item.getProdutoId(), produto.getId()) && Objects.equals(obsItem, obsNormalizada)) {
-                item.setQuantidade(item.getQuantidade() + quantidade);
+            if (Objects.equals(item.getProdutoId(), produto.getId())
+                    && Objects.equals(normalizarObservacao(item.getObservacao()), obsNormalizada)) {
+                item.setQuantidade(normalizarQuantidade(item.getQuantidade() + qtdNormalizada));
                 return;
             }
         }
@@ -49,10 +47,45 @@ public class Sacola {
         ItemPedido novo = new ItemPedido();
         novo.setProdutoId(produto.getId());
         novo.setProduto(produto); // @Transient, só para exibição
-        novo.setQuantidade(quantidade);
+        novo.setQuantidade(qtdNormalizada);
         novo.setObservacao(obsNormalizada);
         novo.setPrecoUnitarioCentavos(produto.getPrecoCentavos()); // preço do banco, nunca do formulário
         itens.add(novo);
+    }
+
+    // Atualiza observação e quantidade de um item existente; mescla se ficar igual a outro
+    public void atualizar(int indice, String observacao, int quantidade) {
+        if (indice < 0 || indice >= itens.size()) {
+            return;
+        }
+
+        int novaQuantidade = normalizarQuantidade(quantidade);
+        String obsNormalizada = normalizarObservacao(observacao);
+        ItemPedido itemEditado = itens.get(indice);
+
+        for (int i = 0; i < itens.size(); i++) {
+            if (i == indice) {
+                continue;
+            }
+            ItemPedido outro = itens.get(i);
+            if (Objects.equals(outro.getProdutoId(), itemEditado.getProdutoId())
+                    && Objects.equals(normalizarObservacao(outro.getObservacao()), obsNormalizada)) {
+                outro.setQuantidade(normalizarQuantidade(outro.getQuantidade() + novaQuantidade));
+                itens.remove(indice);
+                return;
+            }
+        }
+
+        itemEditado.setObservacao(obsNormalizada);
+        itemEditado.setQuantidade(novaQuantidade);
+    }
+
+    private String normalizarObservacao(String observacao) {
+        return (observacao == null || observacao.isBlank()) ? null : observacao.trim();
+    }
+
+    private int normalizarQuantidade(int quantidade) {
+        return Math.max(1, Math.min(QUANTIDADE_MAXIMA, quantidade));
     }
 
     // Remove item por índice na lista (mais simples para o template)
