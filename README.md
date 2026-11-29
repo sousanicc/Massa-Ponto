@@ -13,19 +13,25 @@ Delivery de pizzaria.
 
 | Rota | Descrição |
 |------|-----------|
-| `GET /` | Home — lista de pizzas salgadas com botão Adicionar |
-| `GET /produto/{id}` | Detalhe de um produto |
-| `GET /sacola` | Itens da sacola de compras |
-| `GET /sacola-editar/{id}` | Editar item da sacola |
-| `GET /checkout` | Finalização de pedido |
+| `GET /` | Cardápio por categoria (pizzas salgadas, doces e bebidas) |
+| `GET /produto/{id}` | Detalhe do produto, com observações |
+| `GET /sacola` | Sacola de compras (guardada na sessão) |
+| `POST /sacola/adicionar` | Adiciona um item à sacola |
+| `GET /sacola/editar/{indice}` | Formulário para editar observação e quantidade de um item |
+| `POST /sacola/atualizar` | Salva a edição do item |
+| `POST /sacola/remover` | Remove um item da sacola |
+| `GET /checkout` | Dados do cliente e forma de pagamento |
+| `POST /checkout` | Finaliza o pedido |
+| `GET /pedido/{id}` | Confirmação do pedido |
 | `GET /pedidos` | Histórico de pedidos |
-| `GET /pedido/{id}` | Detalhe de um pedido |
-| `GET /admin/produtos` | Listagem de produtos (admin) |
+| `GET /admin/produtos` | Lista de produtos (administração) |
 | `GET /admin/produtos/novo` | Formulário de novo produto |
-| `POST /admin/produtos` | Salvar produto |
+| `POST /admin/produtos` | Cadastra o produto |
 | `GET /admin/produtos/{id}/editar` | Formulário de edição |
-| `POST /admin/produtos/{id}` | Atualizar produto |
-| `POST /admin/produtos/{id}/excluir` | Excluir produto |
+| `POST /admin/produtos/{id}` | Atualiza o produto |
+| `GET /admin/produtos/{id}/excluir` | Confirmação de exclusão |
+| `POST /admin/produtos/{id}/excluir` | Exclui o produto |
+| `GET /uploads/produtos/**` | Imagens enviadas |
 
 ## Estrutura de packages (MVC)
 

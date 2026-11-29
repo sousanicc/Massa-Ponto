@@ -1149,6 +1149,12 @@ img {
     font-size: 0.875rem;
 }
 
+.erro-mensagem {
+    color: var(--tomate-claro);
+    margin-bottom: var(--espacamento-lg);
+    font-size: 1rem;
+}
+
 .checkout-form {
     display: flex;
     flex-direction: column;
