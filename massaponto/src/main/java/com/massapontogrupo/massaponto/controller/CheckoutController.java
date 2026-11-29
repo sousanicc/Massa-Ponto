@@ -5,6 +5,7 @@ import com.massapontogrupo.massaponto.model.Pedido;
 import com.massapontogrupo.massaponto.model.Sacola;
 import com.massapontogrupo.massaponto.model.pagamento.Pagamento;
 import com.massapontogrupo.massaponto.service.PedidoService;
+import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -79,6 +80,16 @@ public class CheckoutController {
         } catch (IllegalStateException | IllegalArgumentException e) {
             // Em caso de erro de negócio, retorna view com erro e dados
             model.addAttribute("erro", e.getMessage());
+            model.addAttribute("nomeCliente", nomeCliente);
+            model.addAttribute("telefone", telefone);
+            model.addAttribute("endereco", endereco);
+            model.addAttribute("formaPagamento", formaPagamento);
+            model.addAttribute("sacola", sacola);
+            return "checkout";
+
+        } catch (DataAccessException e) {
+            // Erro de banco (ex: produto excluído enquanto estava na sacola)
+            model.addAttribute("erro", "Não foi possível finalizar o pedido. Revise a sacola e tente novamente.");
             model.addAttribute("nomeCliente", nomeCliente);
             model.addAttribute("telefone", telefone);
             model.addAttribute("endereco", endereco);

@@ -43,6 +43,17 @@ public class PedidoService {
             throw new IllegalStateException("Sacola vazia");
         }
 
+        // Verificar se todos os produtos da sacola ainda existem
+        // (podem ter sido excluídos pelo admin enquanto o cliente navegava)
+        for (ItemPedido itemSacola : sacola.getItens()) {
+            Produto produto = produtoDAO.buscarPorId(itemSacola.getProdutoId());
+            if (produto == null) {
+                throw new IllegalStateException(
+                        "O produto '" + itemSacola.getProdutoId() + "' não está mais disponível. "
+                                + "Remova-o da sacola para continuar.");
+            }
+        }
+
         // Cria e salva o pedido
         Pedido pedido = new Pedido();
         pedido.setNomeCliente(nomeCliente.trim());

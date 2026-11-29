@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head th:replace="~{fragments/cabecalho :: head('Erro - Massa & Ponto')}"></head>
+<body>
+    <header th:replace="~{fragments/cabecalho :: cabecalho}"></header>
+
+    <main class="principal container-pagina">
+        <section class="secao" aria-labelledby="titulo-erro">
+            <h1 id="titulo-erro" class="secao-titulo" th:text="'Algo deu errado'">Algo deu errado</h1>
+            <p class="erro-mensagem" th:text="${message}">Tente novamente.</p>
+            <a th:href="@{/}" class="btn-adicionar">Voltar ao cardápio</a>
+        </section>
+    </main>
+</body>
+</html>
