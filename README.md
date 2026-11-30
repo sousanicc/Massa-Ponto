@@ -72,7 +72,3 @@ O admin permite criar, ler, atualizar e excluir produtos. A exclusão é física
 
 ## Imagens de produtos
 As imagens são salvas em `uploads/produtos/` (arquivo físico) com nome UUID + extensão derivada do MIME. A URL pública é `/uploads/produtos/<arquivo>`, servida por um `ResourceHandler` no `WebConfig`.
-
-## Observações
-- Não há login nem autenticação.
-- Preços são armazenados em centavos (inteiro) no banco.
